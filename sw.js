@@ -1,5 +1,8 @@
-var CACHE = 'rejs-v3';
-var FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+var CACHE = 'rejs-v4';
+var FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
+  './img/sirniki.jpg', './img/blinchiki.jpg', './img/kasha.jpg', './img/pudding.jpg',
+  './img/borsch.jpg', './img/plov.jpg', './img/zrazy.jpg', './img/pelmeni.jpg',
+  './img/water.jpg', './img/pastila.jpg', './img/pastila_lean.jpg', './img/puree.jpg', './img/juice.jpg'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
