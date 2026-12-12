@@ -1,12 +1,12 @@
 {
-  "name": "Склад",
-  "short_name": "Склад",
+  "name": "Рейс — учёт касалеток",
+  "short_name": "Рейс",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f2f4f3",
-  "theme_color": "#1f7a4d",
+  "background_color": "#eef1f6",
+  "theme_color": "#1c3d6e",
   "lang": "ru",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },

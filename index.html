@@ -5,264 +5,571 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Склад">
-<meta name="theme-color" content="#1f7a4d">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Рейс">
+<meta name="theme-color" content="#1c3d6e">
+<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Склад</title>
+<title>Рейс</title>
 <style>
-:root{--g:#1f7a4d;--bg:#f2f4f3;--card:#fff;--tx:#1b1f1d;--mut:#6b7570;--red:#c62828;--org:#e65100;--bd:#dde2df}
+:root{--pri:#1c3d6e;--acc:#d5232a;--bg:#eef1f6;--card:#fff;--tx:#17202e;--mut:#6a7585;--red:#c62828;--org:#e65100;--ok:#2e7d32;--bd:#dde3ec}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--tx);font:16px -apple-system,system-ui,Helvetica,Arial,sans-serif}
-body{padding-top:env(safe-area-inset-top);padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;background:var(--g);color:#fff;padding:12px 16px;font-weight:700;font-size:18px;z-index:5}
-main{padding:12px;max-width:640px;margin:0 auto}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px -apple-system,system-ui,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body.lock{overflow:hidden}
+header{position:sticky;top:0;background:var(--pri);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;z-index:5}
+#title{font-weight:700;font-size:19px}
+#sub{font-size:13px;opacity:.8;min-height:0}
+main{padding:12px 12px 8px;max-width:680px;margin:0 auto;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:10}
-nav button{flex:1;border:0;background:none;padding:10px 2px;font-size:12px;color:var(--mut)}
-nav button b{display:block;font-size:20px;margin-bottom:2px}
-nav button.on{color:var(--g);font-weight:700}
-.card{background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.card h3{margin:0 0 8px;font-size:16px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eef0ee}
-.row:last-child{border-bottom:0}
-.big{font-size:22px;font-weight:700}
+nav button{flex:1;border:0;background:none;padding:8px 0 7px;font-size:11px;color:var(--mut)}
+nav button b{display:block;font-size:22px;margin-bottom:1px;font-weight:400}
+nav button.on{color:var(--pri);font-weight:700}
+nav button.on b{transform:scale(1.1)}
+h2{font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:16px 4px 8px}
+.card{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(20,30,50,.07)}
 .mut{color:var(--mut);font-size:13px}
-.red{color:var(--red);font-weight:600}.org{color:var(--org);font-weight:600}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-select,input{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;font-size:16px;background:#fff}
-.btn{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:var(--g);color:#fff;font-size:17px;font-weight:700;margin-top:14px}
-.btn.sec{background:#e6ece8;color:var(--tx)}
-.btn.danger{background:#fbe9e7;color:var(--red)}
-.sm{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:6px 10px;font-size:14px}
+.big{font-size:24px;font-weight:700}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px;margin-bottom:8px;box-shadow:0 1px 2px rgba(20,30,50,.07)}
+.row.zero{opacity:.55}
+.row .fm{flex:1;min-width:0}
+.fn{font-weight:600;line-height:1.2}
+.pic{width:50px;height:50px;border-radius:12px;background:#e9eef7;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;flex:none}
+.pic img{width:100%;height:100%;object-fit:cover}
+.qty{font-size:26px;font-weight:800;min-width:42px;text-align:right}
+.qty small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
+.bd{display:inline-block;font-size:12px;padding:2px 7px;border-radius:8px;margin-top:3px}
+.b-red{background:#fdecea;color:var(--red);font-weight:600}
+.b-org{background:#fff3e0;color:var(--org);font-weight:600}
+.b-ok{background:#e8f5e9;color:var(--ok)}
+.b-no{background:#eef0f3;color:var(--mut)}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-size:17px;font-weight:700;margin-top:10px}
+.btn.acc{background:var(--acc)}
+.btn.sec{background:#e3e9f3;color:var(--tx)}
+.btn.danger{background:#fdecea;color:var(--red)}
+.btn[disabled]{opacity:.4}
+.sm{border:1px solid var(--bd);background:#fff;border-radius:9px;padding:8px 11px;font-size:14px;color:var(--tx)}
+.sm.p{background:var(--pri);color:#fff;border-color:var(--pri)}
+.sm.r{color:var(--red)}
+.step{display:flex;align-items:center;gap:6px;flex:none}
+.step button{width:44px;height:44px;border-radius:12px;border:0;background:#e3e9f3;font-size:26px;line-height:1;color:var(--pri)}
+.step input{width:58px;height:44px;text-align:center;font-size:21px;font-weight:700;border:1px solid var(--bd);border-radius:12px;padding:0;background:#fff}
+input,select{font-size:16px}
+.inp{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:#fff}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+.seg{display:flex;background:#dfe5ef;border-radius:12px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:none;padding:11px 4px;border-radius:10px;font-size:15px;font-weight:600;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--pri);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .tot{display:flex;gap:8px;margin-bottom:10px}
-.tot div{flex:1;background:var(--card);border-radius:12px;padding:10px;text-align:center}
-.tot .big{display:block}
-.toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));background:#222;color:#fff;padding:12px;border-radius:10px;text-align:center;z-index:20}
-.err{color:var(--red);font-size:14px;margin-top:8px}
+.tot div{flex:1;background:var(--card);border-radius:12px;padding:10px 6px;text-align:center;box-shadow:0 1px 2px rgba(20,30,50,.07)}
+.tot .big{display:block;font-size:22px}
+.alert{background:#fff3e0;border-radius:14px;padding:10px 12px;margin-bottom:10px;border:1px solid #ffd7a8}
+.alert.red{background:#fdecea;border-color:#f5b5ae}
+.alert summary{font-weight:700;list-style:none}
+.alert div{margin-top:6px;font-size:14px}
+.wag{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px;margin-bottom:8px}
+.wag .mid{flex:1;text-align:center}
+.wag input{width:100%;text-align:center;font-size:34px;font-weight:800;border:0;background:none;color:var(--pri);padding:0}
+.wag button{width:54px;height:54px;border-radius:14px;border:0;background:var(--pri);color:#fff;font-size:30px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid var(--bd);background:#fff;border-radius:18px;padding:7px 12px;font-size:14px}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chip.done{border-color:var(--ok);color:var(--ok)}
+.frow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px;margin-bottom:8px;box-shadow:0 1px 2px rgba(20,30,50,.07);border:2px solid transparent}
+.frow.has{border-color:#9db6e0}
+.frow.over{border-color:var(--red);background:#fff6f5}
+.frow .fm{flex:1;min-width:0}
+.short{color:var(--red);font-weight:700;font-size:13px}
+.bar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--bd);padding:8px 12px;z-index:9;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+.bar .in{max-width:680px;margin:0 auto}
+.bar .btn{margin-top:6px;padding:13px}
+.bar .sum{font-size:14px;text-align:center}
+.toast{position:fixed;left:14px;right:14px;top:calc(60px + env(safe-area-inset-top));background:#17202e;color:#fff;padding:12px;border-radius:12px;text-align:center;z-index:50;font-size:15px}
+#shade{position:fixed;inset:0;background:rgba(10,20,40,.5);z-index:30}
+#sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));z-index:31;max-height:88vh;overflow:auto;max-width:680px;margin:0 auto}
+#sheet h3{margin:0 0 4px;font-size:18px}
+.sheethead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sheethead .x{margin-left:auto;border:0;background:#e3e9f3;width:36px;height:36px;border-radius:18px;font-size:18px}
+.quick{display:flex;gap:6px;margin-top:8px}
+.quick button{flex:1;padding:10px 0;border:1px solid var(--bd);border-radius:10px;background:#fff;font-size:15px;font-weight:600;color:var(--pri)}
+.brow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #eef0f4}
+.brow:last-child{border-bottom:0}
+.brow .l{flex:1}
+.rt{width:100%;border-collapse:collapse;font-size:14px}
+.rt th{font-size:11px;color:var(--mut);text-align:right;padding:4px 3px;font-weight:600}
+.rt th:first-child,.rt td:first-child{text-align:left}
+.rt td{padding:7px 3px;border-top:1px solid #eef0f4;text-align:right}
+.rt td.n{font-weight:800}
+.rt tr.sub td{border-top:0;padding:0 3px 7px;font-size:12px;color:var(--mut);text-align:left}
+.empty{text-align:center;color:var(--mut);padding:26px 10px}
+details.w{background:var(--card);border-radius:14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(20,30,50,.07)}
+details.w>summary{padding:12px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.w>summary::-webkit-details-marker{display:none}
+details.w .in{padding:0 12px 12px}
+.fl{padding:8px 0;border-top:1px solid #eef0f4;font-size:14px}
+.err{color:var(--red);font-size:14px;margin-top:6px}
 </style>
 </head>
 <body>
-<header id="title">Склад</header>
+<header><div id="title">Рейс</div><div id="sub"></div></header>
 <main id="app"></main>
 <nav id="nav"></nav>
+<div id="shade" data-act="closeSheet" hidden></div>
+<div id="sheet" hidden></div>
+<input type="file" id="photo" accept="image/*" style="display:none">
+<input type="file" id="impf" accept=".json,application/json" style="display:none">
 <script>
 (function(){
 'use strict';
-var KEY='sklad_v1', PREV='sklad_v1_prev';
+var KEY='rzd_sklad_v2', PREV='rzd_sklad_v2_prev', VERSION='2.0';
 var $=function(s){return document.querySelector(s)};
-var tab='stock', toastT=null;
+var tab='stock', S, IT={}, toastT=null, F={q:{}}, photoTarget=null;
 
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-function defaults(){return {
-  products:[{id:'p1',name:'Рацион 1'},{id:'p2',name:'Рацион 2'}],
-  wagons:[{id:'w1',name:'Вагон 1'},{id:'w2',name:'Вагон 2'},{id:'w3',name:'Вагон 3'}],
-  stock:[], wstock:{}, log:[], warnDays:3
-}}
-var S;
-function load(){try{var r=localStorage.getItem(KEY);S=r?JSON.parse(r):defaults()}catch(e){S=defaults()}
-  var d=defaults();for(var k in d){if(S[k]===undefined)S[k]=d[k]}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Не удалось сохранить данные!')}}
-function snapshot(){try{localStorage.setItem(PREV,JSON.stringify(S))}catch(e){}}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function toast(m){var t=document.getElementById('toast');if(t)t.remove();t=document.createElement('div');t.id='toast';t.className='toast';t.textContent=m;document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(function(){t.remove()},2500)}
-
-function pname(id){var p=S.products.filter(function(x){return x.id===id})[0];return p?p.name:'(удалён)'}
-function wname(id){var p=S.wagons.filter(function(x){return x.id===id})[0];return p?p.name:'(удалён)'}
+/* ---------- утилиты ---------- */
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toInt(v){var n=parseInt(String(v).replace(/[^0-9\-]/g,''),10);return isFinite(n)&&n>0?n:0}
+function toast(m){var t=document.getElementById('toast');if(t)t.remove();t=document.createElement('div');t.id='toast';t.className='toast';t.textContent=m;document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(function(){t.remove()},2200)}
+function pad(n){return ('0'+n).slice(-2)}
+function fmtTime(t){var d=new Date(t);return pad(d.getDate())+'.'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
 function today(){var d=new Date();d.setHours(0,0,0,0);return d}
-function daysLeft(exp){if(!exp)return null;var p=exp.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return Math.round((d-today())/86400000)}
+function daysLeft(exp){if(!exp)return null;var p=exp.split('-');return Math.round((new Date(+p[0],+p[1]-1,+p[2])-today())/86400000)}
 function fmtDate(exp){if(!exp)return 'без срока';var p=exp.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
-function expHtml(exp){var n=daysLeft(exp);var t=fmtDate(exp);
-  if(n===null)return '<span class="mut">'+t+'</span>';
-  if(n<0)return '<span class="red">'+t+' · просрочено</span>';
-  if(n<=S.warnDays)return '<span class="org">'+t+' · осталось '+n+' дн.</span>';
-  return '<span class="mut">до '+t+'</span>'}
-function sortBatches(a,b){if(!a.exp&&!b.exp)return 0;if(!a.exp)return 1;if(!b.exp)return -1;return a.exp<b.exp?-1:a.exp>b.exp?1:0}
-function sum(arr,pid){return arr.reduce(function(s,b){return s+((pid===undefined||b.pid===pid)?b.qty:0)},0)}
-function wagonItems(wid){return S.wstock[wid]||[]}
-function inWagons(pid){var s=0;for(var w in S.wstock)s+=sum(S.wstock[w],pid);return s}
-function addTo(arr,pid,exp,qty){
-  var f=arr.filter(function(b){return b.pid===pid&&(b.exp||'')===(exp||'')})[0];
-  if(f)f.qty+=qty;else arr.push({id:uid(),pid:pid,exp:exp||'',qty:qty})}
-function takeFrom(arr,pid,qty){ // FIFO по сроку; возвращает список взятого
-  var taken=[];var list=arr.filter(function(b){return b.pid===pid&&b.qty>0}).sort(sortBatches);
-  for(var i=0;i<list.length&&qty>0;i++){var t=Math.min(list[i].qty,qty);list[i].qty-=t;qty-=t;taken.push({exp:list[i].exp,qty:t})}
-  return taken}
-function clean(arr){return arr.filter(function(b){return b.qty>0})}
-function logOp(type,o){o.t=Date.now();o.type=type;S.log.unshift(o);if(S.log.length>1000)S.log.length=1000}
-function num(v){var n=parseFloat(String(v).replace(',','.'));return isFinite(n)?Math.round(n*1000)/1000:NaN}
+function expBadge(exp){
+  if(!exp)return '<span class="bd b-no">без срока</span>';
+  var n=daysLeft(exp),d=fmtDate(exp);
+  if(n<0)return '<span class="bd b-red">до '+d+' · ПРОСРОЧЕНО</span>';
+  if(n===0)return '<span class="bd b-org">до '+d+' · сегодня последний день</span>';
+  if(n<=S.warnDays)return '<span class="bd b-org">до '+d+' · '+n+' дн.</span>';
+  return '<span class="bd b-ok">до '+d+'</span>'}
+function cmpExp(a,b){if(!a.exp&&!b.exp)return 0;if(!a.exp)return 1;if(!b.exp)return -1;return a.exp<b.exp?-1:a.exp>b.exp?1:0}
+
+/* ---------- данные ---------- */
+function defaults(){
+  var it=function(id,name,sub,group,meal,kid,emoji){return {id:id,name:name,sub:sub,group:group,meal:meal,kid:kid,emoji:emoji,img:''}};
+  return {v:2,trip:'',warnDays:3,
+    items:[
+      it('sirniki','Сырники','170 г','dish','b',false,'🥞'),
+      it('blinchiki','Блинчики с мясом','180 г','dish','b',false,'🌯'),
+      it('kasha','Каша овсяная с яблоком','200 г · соевое молоко','dish','b',false,'🥣'),
+      it('pudding','Творожный пудинг','170 г · детский','dish','b',true,'🍮'),
+      it('borsch','Борщ с говядиной','310 г','dish','l',false,'🍲'),
+      it('plov','Плов с курицей','200 г','dish','l',false,'🍛'),
+      it('zrazy','Зразы картофельные с грибами','200 г','dish','l',false,'🥔'),
+      it('pelmeni','Мини-пельмени со сливочным маслом','210 г · детский','dish','l',true,'🥟'),
+      it('water','Вода без газа','0,5 л','extra','',false,'💧'),
+      it('pastila','Пастила яблочная классическая','25 г','extra','',false,'🍬'),
+      it('pastila_lean','Пастила яблочная постная','25 г','extra','',false,'🍭'),
+      it('puree','Фруктовое пюре','90 г · детское','extra','',true,'🍎'),
+      it('juice','Сок','0,2 л · детский','extra','',true,'🧃')
+    ],
+    stock:[],feeds:[],log:[],archive:[],lastExp:{},
+    ui:{wagon:1,meal:'b',auto:true,rkind:'count'}}
+}
+function fix(){var d=defaults();for(var k in d){if(S[k]===undefined)S[k]=d[k]}
+  for(var k2 in d.ui){if(S.ui[k2]===undefined)S.ui[k2]=d.ui[k2]}
+  IT={};S.items.forEach(function(i){IT[i.id]=i})}
+function load(){try{var r=localStorage.getItem(KEY);S=r?JSON.parse(r):defaults()}catch(e){S=defaults()}fix()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('⚠️ Не удалось сохранить! Сделайте резервную копию.');return false}}
+function snapshot(){try{localStorage.setItem(PREV,JSON.stringify(S))}catch(e){}}
+function logOp(o){o.t=Date.now();S.log.unshift(o);if(S.log.length>5000)S.log.length=5000}
+
+function stockOf(iid){var s=0;S.stock.forEach(function(b){if(b.iid===iid)s+=b.qty});return s}
+function batchesOf(iid){return S.stock.filter(function(b){return b.iid===iid&&b.qty>0}).sort(cmpExp)}
+function addBatch(iid,exp,qty){
+  var f=S.stock.filter(function(b){return b.iid===iid&&(b.exp||'')===(exp||'')})[0];
+  if(f)f.qty+=qty;else S.stock.push({id:uid(),iid:iid,exp:exp||'',qty:qty})}
+function cleanStock(){S.stock=S.stock.filter(function(b){return b.qty>0})}
+function itemName(id){return IT[id]?IT[id].name:'(удалено)'}
 
 /* ---------- операции ---------- */
-function opReceive(pid,qty,exp){snapshot();addTo(S.stock,pid,exp,qty);logOp('in',{pid:pid,qty:qty,exp:exp});save()}
-function opGive(pid,wid,qty){
-  if(sum(S.stock,pid)<qty)return false;
-  snapshot();var taken=takeFrom(S.stock,pid,qty);S.stock=clean(S.stock);
-  if(!S.wstock[wid])S.wstock[wid]=[];
-  taken.forEach(function(t){addTo(S.wstock[wid],pid,t.exp,t.qty)});
-  logOp('give',{pid:pid,wid:wid,qty:qty});save();return true}
-function opWagonOut(wid,bid,qty,kind){ // kind: back | spend
-  var arr=S.wstock[wid]||[];var b=arr.filter(function(x){return x.id===bid})[0];
-  if(!b||qty>b.qty)return false;snapshot();
-  b.qty-=qty;
-  if(kind==='back')addTo(S.stock,b.pid,b.exp,qty);
-  S.wstock[wid]=clean(arr);
-  logOp(kind==='back'?'back':'spend',{pid:b.pid,wid:wid,qty:qty,exp:b.exp});save();return true}
-function opFixStock(bid,newQty){
+function opReceive(iid,qty,exp,kind){
+  snapshot();addBatch(iid,exp,qty);if(exp)S.lastExp[iid]=exp;
+  logOp({type:kind,iid:iid,qty:qty,exp:exp||''});save()}
+function feedPlan(q){
+  var taken=[],short=[],expired=[];
+  Object.keys(q).forEach(function(iid){
+    var need=q[iid];if(!(need>0))return;
+    var have=stockOf(iid);
+    if(need>have){short.push({iid:iid,need:need,have:have});return}
+    batchesOf(iid).forEach(function(b){
+      if(need<=0)return;var t=Math.min(b.qty,need);need-=t;
+      taken.push({bid:b.id,iid:iid,exp:b.exp,qty:t});
+      if(b.exp&&daysLeft(b.exp)<0)expired.push({iid:iid,exp:b.exp,qty:t})})});
+  return {taken:taken,short:short,expired:expired}}
+function applyFeed(wagon,meal,q,taken){
+  snapshot();
+  taken.forEach(function(t){var b=S.stock.filter(function(x){return x.id===t.bid})[0];if(b)b.qty-=t.qty});
+  cleanStock();
+  var items={};Object.keys(q).forEach(function(k){if(q[k]>0)items[k]=q[k]});
+  var fid=uid();
+  S.feeds.push({id:fid,t:Date.now(),wagon:wagon,meal:meal,items:items,taken:taken.map(function(t){return {iid:t.iid,exp:t.exp,qty:t.qty}})});
+  S.ui.wagon=wagon;S.ui.meal=meal;
+  logOp({type:'feed',wagon:wagon,meal:meal,items:items,fid:fid});save()}
+function opDeleteFeed(fid){
+  var f=S.feeds.filter(function(x){return x.id===fid})[0];if(!f)return;
+  snapshot();f.taken.forEach(function(t){addBatch(t.iid,t.exp,t.qty)});
+  S.feeds=S.feeds.filter(function(x){return x.id!==fid});
+  logOp({type:'unfeed',wagon:f.wagon,meal:f.meal,items:f.items});save()}
+function opWaste(bid,qty,reason){
+  var b=S.stock.filter(function(x){return x.id===bid})[0];if(!b||qty>b.qty||!(qty>0))return false;
+  snapshot();b.qty-=qty;cleanStock();logOp({type:'waste',iid:b.iid,qty:qty,exp:b.exp,note:reason});save();return true}
+function opFix(bid,nq){
   var b=S.stock.filter(function(x){return x.id===bid})[0];if(!b)return false;
-  snapshot();var diff=newQty-b.qty;b.qty=newQty;S.stock=clean(S.stock);
-  logOp('fix',{pid:b.pid,qty:diff,exp:b.exp});save();return true}
+  snapshot();var diff=nq-b.qty;b.qty=nq;cleanStock();
+  if(diff)logOp({type:'fix',iid:b.iid,qty:diff,exp:b.exp});save();return true}
 function undo(){var r=localStorage.getItem(PREV);if(!r){toast('Нечего отменять');return}
   if(!confirm('Отменить последнее действие?'))return;
-  S=JSON.parse(r);localStorage.removeItem(PREV);save();render();toast('Отменено')}
+  try{S=JSON.parse(r);fix();localStorage.removeItem(PREV);save();F.q={};render();toast('Отменено')}catch(e){toast('Не получилось отменить')}}
+
+/* ---------- отчёт ---------- */
+function stats(){
+  var m={};S.items.forEach(function(i){m[i.id]={inn:0,fed:0,out:0,rem:0}});
+  S.log.forEach(function(o){var r=m[o.iid];if(!r)return;
+    if(o.type==='count'||o.type==='in')r.inn+=o.qty;
+    else if(o.type==='waste')r.out+=o.qty;
+    else if(o.type==='fix'){if(o.qty>0)r.inn+=o.qty;else r.out+=-o.qty}});
+  S.feeds.forEach(function(f){for(var k in f.items){if(m[k])m[k].fed+=f.items[k]}});
+  S.stock.forEach(function(b){if(m[b.iid])m[b.iid].rem+=b.qty});
+  return m}
+function batchLine(iid){return batchesOf(iid).map(function(b){return b.qty+' шт '+(b.exp?'до '+fmtDate(b.exp):'без срока')}).join('; ')}
+function reportText(){
+  var m=stats(),L=[];
+  L.push('СДАЧА СМЕНЫ'+(S.trip?' · '+S.trip:''));L.push(fmtTime(Date.now())+' (дата.месяц время)');L.push('');
+  [['dish','КАСАЛЕТКИ'],['extra','ДОПЫ']].forEach(function(g){
+    L.push(g[1]+' (принято / выдано / списано / ОСТАЛОСЬ):');
+    S.items.filter(function(i){return i.group===g[0]}).forEach(function(i){var r=m[i.id];
+      if(!r.inn&&!r.fed&&!r.out&&!r.rem)return;
+      L.push('• '+i.name+' '+i.sub+': '+r.inn+' / '+r.fed+' / '+r.out+' / '+r.rem+(r.rem?'  ['+batchLine(i.id)+']':''))});
+    L.push('')});
+  var ws={};S.feeds.forEach(function(f){var k=f.wagon;ws[k]=(ws[k]||0)+Object.keys(f.items).reduce(function(s,id){return s+(IT[id]&&IT[id].group==='dish'?f.items[id]:0)},0)});
+  var wl=Object.keys(ws).sort(function(a,b){return a-b});
+  if(wl.length){L.push('ВАГОНЫ (порций касалеток): '+wl.map(function(w){return w+'в — '+ws[w]}).join(', '))}
+  return L.join('\n')}
+
+/* ---------- элементы ---------- */
+function pic(i){return '<div class="pic">'+(i.img?'<img src="'+esc(i.img)+'" alt="">':esc(i.emoji||'🍽'))+'</div>'}
+function dishes(meal,kid){return S.items.filter(function(i){return i.group==='dish'&&!!i.kid===kid&&(i.meal===meal||!i.meal)})}
+function extras(){return S.items.filter(function(i){return i.group==='extra'})}
+var MEALN={b:'Завтрак',l:'Обед / ужин'};
 
 /* ---------- экраны ---------- */
-var TABS=[['stock','📦','Склад'],['in','➕','Поставка'],['give','🚚','Раздать'],['wag','🚃','Вагоны'],['more','⚙️','Ещё']];
-function renderNav(){$('#nav').innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('')}
-function prodOptions(sel){return S.products.map(function(p){return '<option value="'+p.id+'"'+(p.id===sel?' selected':'')+'>'+esc(p.name)+'</option>'}).join('')}
-function wagOptions(sel){return S.wagons.map(function(p){return '<option value="'+p.id+'"'+(p.id===sel?' selected':'')+'>'+esc(p.name)+'</option>'}).join('')}
+var TABS=[['stock','📦','Остатки'],['rcv','📥','Приём'],['feed','🍽','Кормление'],['wag','🚃','Вагоны'],['more','⚙️','Ещё']];
+var SUBS={hist:'История',cat:'Позиции',rep:'Сдача смены',arch:'Архив смен'};
+function renderNav(){var on=TABS.some(function(t){return t[0]===tab})?tab:'more';
+  $('#nav').innerHTML=TABS.map(function(t){return '<button data-act="tab" data-t="'+t[0]+'" class="'+(on===t[0]?'on':'')+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('')}
 
 function vStock(){
-  var h='';var st=sum(S.stock),wg=0;S.products.forEach(function(p){wg+=inWagons(p.id)});
-  h+='<div class="tot"><div><span class="big">'+st+'</span><span class="mut">на складе</span></div><div><span class="big">'+wg+'</span><span class="mut">в вагонах</span></div><div><span class="big">'+(st+wg)+'</span><span class="mut">всего</span></div></div>';
-  S.products.forEach(function(p){
-    var batches=S.stock.filter(function(b){return b.pid===p.id}).sort(sortBatches);
-    h+='<div class="card"><h3>'+esc(p.name)+'</h3>';
-    h+='<div class="row"><span>На складе</span><span class="big">'+sum(S.stock,p.id)+'</span></div>';
-    h+='<div class="row"><span>В вагонах</span><span>'+inWagons(p.id)+'</span></div>';
-    h+='<div class="row"><b>Всего</b><b>'+(sum(S.stock,p.id)+inWagons(p.id))+'</b></div>';
-    if(batches.length){h+='<div class="mut" style="margin-top:8px">Партии на складе:</div>';
-      batches.forEach(function(b){h+='<div class="row"><span>'+b.qty+' шт · '+expHtml(b.exp)+'</span><button class="sm" data-fix="'+b.id+'">Исправить</button></div>'})}
-    h+='</div>'});
-  if(!S.products.length)h+='<div class="card">Добавьте рационы: Ещё → Рационы</div>';
+  var h='',exp=[],soon=[];
+  S.stock.forEach(function(b){var n=daysLeft(b.exp);if(b.exp&&n!==null){if(n<0)exp.push(b);else if(n<=S.warnDays)soon.push(b)}});
+  function line(b){return '<div>'+esc(itemName(b.iid))+' — '+b.qty+' шт · до '+fmtDate(b.exp)+'</div>'}
+  if(exp.length)h+='<details class="alert red" open><summary>🚫 Просрочено: '+exp.reduce(function(s,b){return s+b.qty},0)+' шт</summary>'+exp.sort(cmpExp).map(line).join('')+'</details>';
+  if(soon.length)h+='<details class="alert"><summary>⏳ Скоро срок (≤ '+S.warnDays+' дн.): '+soon.reduce(function(s,b){return s+b.qty},0)+' шт — нажмите</summary>'+soon.sort(cmpExp).map(line).join('')+'</details>';
+  var dsh=0,ext=0;S.items.forEach(function(i){if(i.group==='dish')dsh+=stockOf(i.id);else ext+=stockOf(i.id)});
+  h+='<div class="tot"><div><span class="big">'+dsh+'</span><span class="mut">касалеток</span></div><div><span class="big">'+ext+'</span><span class="mut">допов</span></div></div>';
+  [['dish','Касалетки'],['extra','Допы']].forEach(function(g){
+    h+='<h2>'+g[1]+'</h2>';
+    S.items.filter(function(i){return i.group===g[0]}).forEach(function(i){
+      var q=stockOf(i.id),bs=batchesOf(i.id),near=bs.filter(function(b){return b.exp})[0];
+      h+='<div class="row'+(q?'':' zero')+'" data-act="item" data-id="'+i.id+'">'+pic(i)+
+        '<div class="fm"><div class="fn">'+esc(i.name)+'</div><div class="mut">'+esc(i.sub)+'</div>'+
+        (q?(near?expBadge(near.exp):(bs.length?'<span class="bd b-no">без срока</span>':'')):'')+'</div>'+
+        '<div class="qty">'+q+'<small>шт</small></div></div>'})});
   return h}
 
-function vIn(){
-  return '<div class="card"><h3>Приход поставки на склад</h3>'+
-  '<label>Рацион</label><select id="i_p">'+prodOptions()+'</select>'+
-  '<label>Количество</label><input id="i_q" type="number" inputmode="decimal" min="0" placeholder="0">'+
-  '<label>Срок годности (можно пустым)</label><input id="i_e" type="date">'+
-  '<div class="err" id="i_err"></div><button class="btn" id="i_ok">Добавить на склад</button></div>'}
+function vRcv(){
+  var k=S.ui.rkind;
+  var h='<div class="seg"><button data-act="rkind" data-k="count" class="'+(k==='count'?'on':'')+'">Остаток перед рейсом</button><button data-act="rkind" data-k="in" class="'+(k==='in'?'on':'')+'">Поставка</button></div>';
+  h+='<div class="mut" style="margin:0 4px 6px">'+(k==='count'?'Пересчитайте всё, что есть, и впишите по позициям.':'Впишите, что привезли. Прибавится к остаткам.')+' Нажмите на позицию.</div>';
+  [['dish','Касалетки'],['extra','Допы']].forEach(function(g){
+    h+='<h2>'+g[1]+'</h2>';
+    S.items.filter(function(i){return i.group===g[0]}).forEach(function(i){
+      h+='<div class="row" data-act="rcvItem" data-id="'+i.id+'">'+pic(i)+'<div class="fm"><div class="fn">'+esc(i.name)+'</div><div class="mut">'+esc(i.sub)+' · на складе '+stockOf(i.id)+'</div></div><button class="sm p">+ Внести</button></div>'})});
+  var last=S.log.filter(function(o){return o.type==='count'||o.type==='in'}).slice(0,6);
+  if(last.length){h+='<h2>Последние записи</h2><div class="card">'+last.map(function(o){
+    return '<div class="brow"><div class="l"><b>'+esc(itemName(o.iid))+'</b> +'+o.qty+'<div class="mut">'+(o.type==='count'?'остаток':'поставка')+' · '+(o.exp?'до '+fmtDate(o.exp):'без срока')+'</div></div><span class="mut">'+fmtTime(o.t)+'</span></div>'}).join('')+'</div>'}
+  return h}
 
-function vGive(){
-  var first=S.products[0]?S.products[0].id:'';
-  return '<div class="card"><h3>Раздать со склада в вагон</h3>'+
-  '<label>Вагон</label><select id="g_w">'+wagOptions()+'</select>'+
-  '<label>Рацион</label><select id="g_p">'+prodOptions()+'</select>'+
-  '<div class="mut" id="g_av" style="margin-top:6px"></div>'+
-  '<label>Количество</label><input id="g_q" type="number" inputmode="decimal" min="0" placeholder="0">'+
-  '<div class="mut" style="margin-top:6px">Сначала списываются партии с самым ранним сроком.</div>'+
-  '<div class="err" id="g_err"></div><button class="btn" id="g_ok">Раздать</button></div>'}
+function wagonChips(){
+  var set={};S.feeds.forEach(function(f){set[f.wagon]=set[f.wagon]||{};set[f.wagon][f.meal]=true});
+  var ws=Object.keys(set).sort(function(a,b){return a-b});
+  if(!ws.length)return '';
+  return '<div class="chips">'+ws.map(function(w){var done=set[w][S.ui.meal];
+    return '<button class="chip'+(+w===S.ui.wagon?' on':(done?' done':''))+'" data-act="wagset" data-w="'+w+'">'+w+(done?' ✓':'')+'</button>'}).join('')+'</div>'}
+function feedRow(i){
+  var q=F.q[i.id]||0;
+  return '<div class="frow" id="fr_'+i.id+'">'+pic(i)+'<div class="fm"><div class="fn">'+esc(i.name)+'</div><div class="mut">'+esc(i.sub)+' · на складе <b class="av">'+stockOf(i.id)+'</b></div><div class="short"></div></div>'+
+    '<div class="step"><button data-act="inc" data-t="fq_'+i.id+'" data-d="-1">−</button><input id="fq_'+i.id+'" type="number" inputmode="numeric" min="0" value="'+q+'"><button data-act="inc" data-t="fq_'+i.id+'" data-d="1">+</button></div></div>'}
+function vFeed(){
+  var m=S.ui.meal;
+  var h='<div class="wag"><button data-act="wag" data-d="-1">−</button><div class="mid"><span class="mut">ВАГОН №</span><input id="wagn" type="number" inputmode="numeric" value="'+S.ui.wagon+'"></div><button data-act="wag" data-d="1">+</button></div>'+wagonChips();
+  h+='<div class="seg"><button data-act="meal" data-m="b" class="'+(m==='b'?'on':'')+'">Завтрак</button><button data-act="meal" data-m="l" class="'+(m==='l'?'on':'')+'">Обед / ужин</button></div>';
+  h+='<h2>Касалетки — '+MEALN[m]+'</h2>';
+  var d=dishes(m,false);h+=d.length?d.map(feedRow).join(''):'<div class="empty">Нет позиций</div>';
+  var k=dishes(m,true);
+  if(k.length){h+='<h2>Детское (по предзаказу)</h2>'+k.map(feedRow).join('')}
+  h+='<h2>Допы</h2><div class="chips"><button class="chip'+(S.ui.auto?' on':'')+'" data-act="auto">Авто-допы: '+(S.ui.auto?'вкл':'выкл')+'</button></div>';
+  if(S.ui.auto)h+='<div class="mut" style="margin:0 4px 8px">Вода и пастила считаются по порциям, пюре и сок по детским. Можно поправить вручную. Постную пастилу впишите сами.</div>';
+  h+=extras().map(feedRow).join('');
+  h+='<div class="bar"><div class="in"><div class="sum" id="fsum"></div><button class="btn acc" id="fgo" data-act="feedGo">Записать кормление</button></div></div>';
+  return h}
+function visFeed(){return dishes(S.ui.meal,false).concat(dishes(S.ui.meal,true)).concat(extras())}
+function autoExtras(){
+  var a=0,kd=0;
+  dishes(S.ui.meal,false).forEach(function(i){a+=F.q[i.id]||0});
+  dishes(S.ui.meal,true).forEach(function(i){kd+=F.q[i.id]||0});
+  var tot=a+kd,lean=F.q.pastila_lean||0;
+  if(IT.water)F.q.water=tot;
+  if(IT.pastila)F.q.pastila=Math.max(0,tot-lean);
+  if(IT.puree)F.q.puree=kd;
+  if(IT.juice)F.q.juice=kd}
+function updFeed(){
+  var dsh=0,ext=0,bad=[];
+  visFeed().forEach(function(i){
+    var q=F.q[i.id]||0,st=stockOf(i.id),row=document.getElementById('fr_'+i.id);if(!row)return;
+    var over=q>st;row.classList.toggle('over',over);row.classList.toggle('has',q>0&&!over);
+    row.querySelector('.short').textContent=over?'Не хватает: '+(q-st):'';
+    var inp=document.getElementById('fq_'+i.id);if(inp&&document.activeElement!==inp&&+inp.value!==q)inp.value=q;
+    if(over)bad.push(i.name);
+    if(i.group==='dish')dsh+=q;else ext+=q});
+  var w=toInt(($('#wagn')||{}).value);
+  var s=$('#fsum'),b=$('#fgo');if(!s||!b)return;
+  if(bad.length){s.innerHTML='<span class="short">Не хватает на складе: '+esc(bad.join(', '))+'</span>'}
+  else s.textContent='Вагон '+(w||'?')+' · '+MEALN[S.ui.meal]+' · касалеток: '+dsh+' · допов: '+ext;
+  b.disabled=!!bad.length||dsh+ext===0||!w;
+  b.textContent='Записать: вагон '+(w||'?')}
+function doFeed(){
+  var w=toInt($('#wagn').value);if(!w){toast('Укажите номер вагона');return}
+  var q={};visFeed().forEach(function(i){var v=F.q[i.id]||0;if(v>0)q[i.id]=v});
+  if(!Object.keys(q).length){toast('Ничего не выбрано');return}
+  var p=feedPlan(q);
+  if(p.short.length){alert('Не хватает на складе: '+p.short.map(function(x){return itemName(x.iid)+' (нужно '+x.need+', есть '+x.have+')'}).join(', '));return}
+  if(p.expired.length&&!confirm('ВНИМАНИЕ! Выдаётся просроченное: '+p.expired.map(function(x){return itemName(x.iid)+' ('+x.qty+' шт, до '+fmtDate(x.exp)+')'}).join(', ')+'.\nВсё равно записать?'))return;
+  applyFeed(w,S.ui.meal,q,p.taken);F.q={};render();toast('✓ Вагон '+w+' — записано')}
 
+function feedLine(f){return Object.keys(f.items).map(function(id){return esc(itemName(id))+' <b>×'+f.items[id]+'</b>'}).join(', ')}
 function vWag(){
-  var h='';var grand=0;
-  S.wagons.forEach(function(w){
-    var items=wagonItems(w.id).slice().sort(function(a,b){return a.pid<b.pid?-1:a.pid>b.pid?1:sortBatches(a,b)});
-    var tot=sum(items);grand+=tot;
-    h+='<div class="card"><h3>'+esc(w.name)+' <span class="mut">· всего '+tot+'</span></h3>';
-    if(!items.length)h+='<div class="mut">Пусто</div>';
-    items.forEach(function(b){h+='<div class="row"><span><b>'+esc(pname(b.pid))+'</b> — '+b.qty+'<br>'+expHtml(b.exp)+'</span>'+
-      '<span><button class="sm" data-back="'+w.id+'|'+b.id+'">На склад</button> <button class="sm" data-spend="'+w.id+'|'+b.id+'">Списать</button></span></div>'});
-    h+='</div>'});
-  var st=sum(S.stock);
-  h='<div class="tot"><div><span class="big">'+grand+'</span><span class="mut">во всех вагонах</span></div><div><span class="big">'+st+'</span><span class="mut">на складе</span></div><div><span class="big">'+(grand+st)+'</span><span class="mut">итого</span></div></div>'+h;
-  return h}
-
-var typeNames={in:'Поставка',give:'Раздача',back:'Возврат на склад',spend:'Списано',fix:'Исправление'};
-function vMore(){
-  var h='<div class="card"><h3>Действия</h3>'+
-   '<button class="btn sec" data-go="hist">История операций</button>'+
-   '<button class="btn sec" data-go="prods">Рационы</button>'+
-   '<button class="btn sec" data-go="wags">Вагоны</button>'+
-   '<button class="btn sec" id="undo">↩️ Отменить последнее действие</button></div>'+
-   '<div class="card"><h3>Резервная копия</h3><div class="mut">Сохраняйте копию в файл, например раз в смену. Если потеряете телефон, данные можно вернуть.</div>'+
-   '<button class="btn" id="exp">Сохранить копию</button>'+
-   '<button class="btn sec" id="imp">Загрузить копию</button><input type="file" id="impf" accept=".json,application/json" style="display:none"></div>'+
-   '<div class="card"><h3>Настройки</h3><label>Предупреждать о сроке за (дней)</label><input id="warn" type="number" inputmode="numeric" min="0" value="'+S.warnDays+'">'+
-   '<button class="btn danger" id="wipe">Стереть все данные</button></div>';
-  return h}
-
-function vHist(){
-  var h='<button class="btn sec" data-go="more" style="margin-top:0;margin-bottom:10px">← Назад</button>';
-  if(!S.log.length)return h+'<div class="card mut">Операций пока нет</div>';
-  h+='<div class="card">';
-  S.log.slice(0,200).forEach(function(o){var d=new Date(o.t);
-    var when=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
-    var line=typeNames[o.type]+': '+esc(pname(o.pid))+' '+(o.type==='fix'&&o.qty>0?'+':'')+o.qty+(o.wid?' · '+esc(wname(o.wid)):'')+(o.exp?' · до '+fmtDate(o.exp):'');
-    h+='<div class="row"><span>'+line+'</span><span class="mut">'+when+'</span></div>'});
+  var by={},dTot=0,eTot=0,perItem={};
+  S.feeds.forEach(function(f){by[f.wagon]=by[f.wagon]||[];by[f.wagon].push(f);
+    for(var id in f.items){perItem[id]=(perItem[id]||0)+f.items[id];if(IT[id]&&IT[id].group==='dish')dTot+=f.items[id];else eTot+=f.items[id]}});
+  var ws=Object.keys(by).sort(function(a,b){return a-b});
+  var h='<div class="tot"><div><span class="big">'+ws.length+'</span><span class="mut">вагонов</span></div><div><span class="big">'+dTot+'</span><span class="mut">касалеток выдано</span></div><div><span class="big">'+eTot+'</span><span class="mut">допов выдано</span></div></div>';
+  if(!ws.length)return h+'<div class="empty">Пока никого не кормили.<br>Откройте «Кормление».</div>';
+  ws.forEach(function(w){
+    var recs=by[w].slice().sort(function(a,b){return a.t-b.t}),n=0;
+    recs.forEach(function(f){for(var id in f.items){if(IT[id]&&IT[id].group==='dish')n+=f.items[id]}});
+    h+='<details class="w"><summary><span>🚃 Вагон '+w+'</span><span class="mut">касалеток: '+n+' ▾</span></summary><div class="in">';
+    recs.forEach(function(f){h+='<div class="fl"><b>'+MEALN[f.meal]+'</b> · '+fmtTime(f.t)+'<br>'+feedLine(f)+'<br><button class="sm r" style="margin-top:6px" data-act="delFeed" data-id="'+f.id+'">Удалить запись (вернуть на склад)</button></div>'});
+    h+='<button class="sm p" style="margin-top:8px" data-act="feedWagon" data-w="'+w+'">Накормить ещё</button></div></details>'});
+  h+='<h2>Выдано за рейс по позициям</h2><div class="card">';
+  S.items.forEach(function(i){if(perItem[i.id])h+='<div class="brow"><div class="l">'+esc(i.name)+'</div><b>'+perItem[i.id]+'</b></div>'});
   return h+'</div>'}
 
-function vList(kind){
-  var arr=kind==='prods'?S.products:S.wagons;var title=kind==='prods'?'Рационы':'Вагоны';
-  var h='<button class="btn sec" data-go="more" style="margin-top:0;margin-bottom:10px">← Назад</button><div class="card"><h3>'+title+'</h3>';
-  arr.forEach(function(x){h+='<div class="row"><span>'+esc(x.name)+'</span><span><button class="sm" data-ren="'+kind+'|'+x.id+'">Переименовать</button> <button class="sm" data-del="'+kind+'|'+x.id+'">Удалить</button></span></div>'});
-  h+='<label>Добавить</label><input id="l_n" placeholder="Название"><button class="btn" id="l_add" data-kind="'+kind+'">Добавить</button></div>';
+function vMore(){
+  return '<div class="card"><label style="margin-top:0">Название рейса (необязательно)</label><input class="inp" id="trip" value="'+esc(S.trip)+'" placeholder="Например: Москва — Казань"></div>'+
+  '<button class="btn" data-act="go" data-t="rep">📋 Сдача смены: что осталось</button>'+
+  '<button class="btn sec" data-act="go" data-t="hist">История операций</button>'+
+  '<button class="btn sec" data-act="go" data-t="cat">Позиции и фото (каталог)</button>'+
+  '<button class="btn sec" data-act="undo">↩️ Отменить последнее действие</button>'+
+  '<h2>Смена</h2>'+
+  '<button class="btn danger" data-act="newShift">🧹 Новая смена (очистить остатки и вагоны)</button>'+
+  '<button class="btn sec" data-act="go" data-t="arch">Архив прошлых смен</button>'+
+  '<h2>Резервная копия</h2><div class="mut" style="margin:0 4px 4px">Сохраняйте копию в файл, например в конце смены. Данные хранятся только на этом телефоне.</div>'+
+  '<button class="btn" data-act="exp">Сохранить копию в файл</button>'+
+  '<button class="btn sec" data-act="imp">Загрузить копию из файла</button>'+
+  '<h2>Настройки</h2><div class="card"><label style="margin-top:0">Предупреждать о сроке за (дней)</label><input class="inp" id="warn" type="number" inputmode="numeric" min="0" value="'+S.warnDays+'"></div>'+
+  '<button class="btn danger" data-act="wipe">Стереть ВСЁ (включая позиции и фото)</button>'+
+  '<div class="mut" style="text-align:center;margin-top:14px">Версия '+VERSION+'</div>'}
+
+var TYPEN={count:'Остаток',in:'Поставка',feed:'Кормление',unfeed:'Удалено кормление',waste:'Списано',fix:'Исправление'};
+function vHist(){
+  var h=back();
+  if(!S.log.length)return h+'<div class="empty">Операций пока нет</div>';
+  h+='<div class="card">';
+  S.log.slice(0,300).forEach(function(o){var t;
+    if(o.type==='feed'||o.type==='unfeed')t='<b>'+TYPEN[o.type]+'</b> · вагон '+o.wagon+' · '+MEALN[o.meal]+'<div class="mut">'+feedLine(o)+'</div>';
+    else t='<b>'+TYPEN[o.type]+'</b>: '+esc(itemName(o.iid))+' '+(o.type==='fix'&&o.qty>0?'+':'')+o.qty+'<div class="mut">'+(o.exp?'до '+fmtDate(o.exp):'без срока')+(o.note?' · '+esc(o.note):'')+'</div>';
+    h+='<div class="brow"><div class="l">'+t+'</div><span class="mut">'+fmtTime(o.t)+'</span></div>'});
+  return h+'</div>'}
+function back(){return '<button class="sm" style="margin-bottom:10px" data-act="go" data-t="more">← Назад</button>'}
+
+function vRep(){
+  var m=stats(),h=back();
+  h+='<div class="mut" style="margin:0 4px 8px">Принято = остаток перед рейсом + поставки. Остаток должен совпасть с тем, что реально на кухне и в холодильниках.</div>';
+  [['dish','Касалетки'],['extra','Допы']].forEach(function(g){
+    h+='<h2>'+g[1]+'</h2><div class="card"><table class="rt"><tr><th>Позиция</th><th>Принято</th><th>Выдано</th><th>Списано</th><th>Осталось</th></tr>';
+    S.items.filter(function(i){return i.group===g[0]}).forEach(function(i){var r=m[i.id];
+      h+='<tr><td>'+esc(i.name)+'</td><td>'+r.inn+'</td><td>'+r.fed+'</td><td>'+r.out+'</td><td class="n">'+r.rem+'</td></tr>';
+      if(r.rem)h+='<tr class="sub"><td colspan="5">'+esc(batchLine(i.id))+'</td></tr>'});
+    h+='</table></div>'});
+  h+='<button class="btn" data-act="copyRep">Скопировать / поделиться отчётом</button>';
   return h}
 
+function vArch(){
+  var h=back();if(!S.archive.length)return h+'<div class="empty">Архив пуст. Здесь сохраняются итоги закрытых смен.</div>';
+  S.archive.forEach(function(a){h+='<details class="w"><summary><span>'+fmtTime(a.t)+(a.trip?' · '+esc(a.trip):'')+'</span><span class="mut">▾</span></summary><div class="in"><pre style="white-space:pre-wrap;font:13px/1.4 inherit;margin:0">'+esc(a.text)+'</pre></div></details>'});
+  return h}
+
+function vCat(){
+  var h=back()+'<div class="mut" style="margin:0 4px 8px">Фото: нажмите «Фото» и выберите снимок касалетки. Оно сохранится на телефоне.</div>';
+  S.items.forEach(function(i){
+    h+='<div class="row">'+pic(i)+'<div class="fm"><div class="fn">'+esc(i.name)+'</div><div class="mut">'+esc(i.sub)+' · '+(i.group==='dish'?'касалетка':'доп')+'</div></div><div style="display:flex;flex-direction:column;gap:5px"><button class="sm" data-act="photo" data-id="'+i.id+'">📷 Фото</button><button class="sm" data-act="editItem" data-id="'+i.id+'">Изменить</button></div></div>'});
+  return h+'<button class="btn" data-act="editItem" data-id="">+ Добавить позицию</button>'}
+
+var VIEWS={stock:vStock,rcv:vRcv,feed:vFeed,wag:vWag,more:vMore,hist:vHist,rep:vRep,arch:vArch,cat:vCat};
+var TITLES={stock:'Остатки',rcv:'Приём',feed:'Кормление',wag:'Вагоны',more:'Ещё',hist:'История',rep:'Сдача смены',arch:'Архив смен',cat:'Позиции'};
 function render(){
-  var v=tab;var t={stock:'Склад',in:'Поставка',give:'Раздать',wag:'Вагоны',more:'Ещё',hist:'История',prods:'Рационы',wags:'Вагоны (список)'}[v];
-  $('#title').textContent=t;
-  var h=v==='stock'?vStock():v==='in'?vIn():v==='give'?vGive():v==='wag'?vWag():v==='more'?vMore():v==='hist'?vHist():vList(v);
-  $('#app').innerHTML=h;renderNav();
-  if(v==='give')updAvail();
+  $('#title').textContent=TITLES[tab];$('#sub').textContent=S.trip||'';
+  $('#app').innerHTML=VIEWS[tab]();renderNav();
+  if(tab==='feed')updFeed();
   window.scrollTo(0,0)}
 
-function updAvail(){var p=$('#g_p');if(!p)return;$('#g_av').textContent='На складе: '+sum(S.stock,p.value)}
+/* ---------- шторки ---------- */
+function openSheet(html){$('#sheet').innerHTML=html;$('#sheet').hidden=false;$('#shade').hidden=false;document.body.classList.add('lock')}
+function closeSheet(){$('#sheet').hidden=true;$('#shade').hidden=true;$('#sheet').innerHTML='';document.body.classList.remove('lock')}
+function head(i,t){return '<div class="sheethead">'+(i?pic(i):'')+'<div><h3>'+esc(t)+'</h3>'+(i?'<div class="mut">'+esc(i.sub)+'</div>':'')+'</div><button class="x" data-act="closeSheet">✕</button></div>'}
+function stepper(id,val){return '<div class="step" style="justify-content:center;margin-top:6px"><button data-act="inc" data-t="'+id+'" data-d="-1">−</button><input id="'+id+'" type="number" inputmode="numeric" min="0" value="'+val+'" style="width:96px"><button data-act="inc" data-t="'+id+'" data-d="1">+</button></div>'}
 
-/* ---------- события ---------- */
-document.addEventListener('click',function(e){
-  var el=e.target.closest('button');if(!el)return;
-  if(el.dataset.t){tab=el.dataset.t;render();return}
-  if(el.dataset.go){tab=el.dataset.go;render();return}
-  if(el.id==='i_ok'){
-    var q=num($('#i_q').value),pid=$('#i_p').value,exp=$('#i_e').value;
-    if(!pid){$('#i_err').textContent='Сначала добавьте рационы (Ещё → Рационы)';return}
-    if(!(q>0)){$('#i_err').textContent='Введите количество больше 0';return}
-    opReceive(pid,q,exp);render();toast('Добавлено: '+pname(pid)+' +'+q);tab='in';return}
-  if(el.id==='g_ok'){
-    var q2=num($('#g_q').value),p2=$('#g_p').value,w2=$('#g_w').value;
-    if(!p2||!w2){$('#g_err').textContent='Добавьте рационы и вагоны';return}
-    if(!(q2>0)){$('#g_err').textContent='Введите количество больше 0';return}
-    var av=sum(S.stock,p2);if(q2>av){$('#g_err').textContent='На складе только '+av;return}
-    opGive(p2,w2,q2);var ww=wname(w2),pp=pname(p2);render();toast(pp+' → '+ww+': '+q2);return}
-  if(el.dataset.fix){var b=S.stock.filter(function(x){return x.id===el.dataset.fix})[0];if(!b)return;
-    var v=prompt('Сколько реально в этой партии?',b.qty);if(v===null)return;var n=num(v);
-    if(!(n>=0)){toast('Неверное число');return}opFixStock(b.id,n);render();return}
-  if(el.dataset.back||el.dataset.spend){
-    var kind=el.dataset.back?'back':'spend';var pr=(el.dataset.back||el.dataset.spend).split('|');
-    var bb=(S.wstock[pr[0]]||[]).filter(function(x){return x.id===pr[1]})[0];if(!bb)return;
-    var vv=prompt((kind==='back'?'Вернуть на склад':'Списать')+' — сколько? (есть '+bb.qty+')',bb.qty);if(vv===null)return;
-    var nn=num(vv);if(!(nn>0)||nn>bb.qty){toast('Неверное количество');return}
-    opWagonOut(pr[0],pr[1],nn,kind);render();return}
-  if(el.id==='undo'){undo();return}
-  if(el.id==='exp'){doExport();return}
-  if(el.id==='imp'){$('#impf').click();return}
-  if(el.id==='wipe'){if(confirm('Стереть ВСЕ данные? Это нельзя отменить.')&&confirm('Точно стереть?')){snapshot();S=defaults();save();render();toast('Данные стерты')}return}
-  if(el.id==='l_add'){var kind2=el.dataset.kind;var nm=$('#l_n').value.trim();if(!nm)return;
-    (kind2==='prods'?S.products:S.wagons).push({id:uid(),name:nm});save();render();return}
-  if(el.dataset.ren){var r=el.dataset.ren.split('|');var arr=r[0]==='prods'?S.products:S.wagons;
-    var it=arr.filter(function(x){return x.id===r[1]})[0];var nv=prompt('Новое название',it.name);if(nv&&nv.trim()){it.name=nv.trim();save();render()}return}
-  if(el.dataset.del){var d=el.dataset.del.split('|');var isP=d[0]==='prods';
-    var used=isP?(S.stock.some(function(b){return b.pid===d[1]})||inWagons(d[1])>0):sum(wagonItems(d[1]))>0;
-    if(used){alert('Нельзя удалить: есть остатки. Сначала верните на склад или спишите.');return}
-    if(!confirm('Удалить?'))return;
-    if(isP)S.products=S.products.filter(function(x){return x.id!==d[1]});else{S.wagons=S.wagons.filter(function(x){return x.id!==d[1]});delete S.wstock[d[1]]}
-    save();render()}
-});
-document.addEventListener('change',function(e){
-  if(e.target.id==='g_p')updAvail();
-  if(e.target.id==='warn'){var n=parseInt(e.target.value,10);if(n>=0){S.warnDays=n;save();toast('Сохранено')}}
-  if(e.target.id==='impf'){var f=e.target.files[0];if(!f)return;var rd=new FileReader();
-    rd.onload=function(){try{var o=JSON.parse(rd.result);if(!o.products||!o.wagons||!o.stock)throw 0;
-      if(!confirm('Заменить текущие данные данными из файла?'))return;snapshot();S=o;load2();save();render();toast('Данные загружены')}catch(x){alert('Файл не подходит')}};
-    rd.readAsText(f)}
-});
-function load2(){var d=defaults();for(var k in d){if(S[k]===undefined)S[k]=d[k]}}
+function sheetRcv(iid){
+  var i=IT[iid];if(!i)return;
+  var k=S.ui.rkind,le=S.lastExp[iid]||'';
+  openSheet(head(i,i.name)+'<div class="mut">'+(k==='count'?'Остаток перед рейсом':'Поставка')+' · сейчас на складе: '+stockOf(iid)+'</div>'+
+    '<label>Сколько принять</label>'+stepper('sh_q',0)+
+    '<div class="quick"><button data-act="quick" data-n="1">+1</button><button data-act="quick" data-n="5">+5</button><button data-act="quick" data-n="10">+10</button><button data-act="quick" data-n="20">+20</button></div>'+
+    '<label>Срок годности (до какого числа)</label><input class="inp" id="sh_e" type="date" value="'+esc(le)+'">'+
+    '<button class="sm" style="margin-top:8px" data-act="noexp">Без срока</button>'+
+    '<div class="err" id="sh_err"></div><button class="btn acc" data-act="rcvOk" data-id="'+iid+'">Добавить</button>')}
+function sheetItem(iid){
+  var i=IT[iid];if(!i)return;
+  var bs=batchesOf(iid);
+  var h=head(i,i.name)+'<div class="mut" style="margin-bottom:6px">Всего: <b>'+stockOf(iid)+'</b> шт</div>';
+  if(!bs.length)h+='<div class="empty">Нет на складе</div>';
+  bs.forEach(function(b){h+='<div class="brow"><div class="l"><b>'+b.qty+' шт</b><br>'+expBadge(b.exp)+'</div><button class="sm" data-act="fixB" data-id="'+b.id+'">Исправить</button><button class="sm r" data-act="wasteB" data-id="'+b.id+'">Списать</button></div>'});
+  h+='<button class="btn" data-act="rcvItem" data-id="'+iid+'">+ Принять ещё</button>';
+  openSheet(h)}
+function sheetFix(bid){
+  var b=S.stock.filter(function(x){return x.id===bid})[0];if(!b)return;var i=IT[b.iid];
+  openSheet(head(i,'Исправить количество')+'<div class="mut">'+esc(i.name)+' · '+(b.exp?'до '+fmtDate(b.exp):'без срока')+'<br>Впишите, сколько реально в этой партии.</div>'+stepper('sh_q',b.qty)+'<div class="err" id="sh_err"></div><button class="btn" data-act="fixOk" data-id="'+bid+'">Сохранить</button>')}
+function sheetWaste(bid){
+  var b=S.stock.filter(function(x){return x.id===bid})[0];if(!b)return;var i=IT[b.iid];
+  openSheet(head(i,'Списать')+'<div class="mut">'+esc(i.name)+' · '+(b.exp?'до '+fmtDate(b.exp):'без срока')+' · в партии '+b.qty+'</div><label>Сколько списать</label>'+stepper('sh_q',b.qty)+
+    '<label>Причина</label><select class="inp" id="sh_r"><option>Просрочено</option><option>Брак / испорчено</option><option>Другое</option></select><div class="err" id="sh_err"></div><button class="btn danger" data-act="wasteOk" data-id="'+bid+'">Списать</button>')}
+function sheetEdit(iid){
+  var i=iid?IT[iid]:{name:'',sub:'',group:'dish',meal:'b',kid:false,emoji:'🍽'};
+  openSheet(head(null,iid?'Изменить позицию':'Новая позиция')+
+    '<label>Название</label><input class="inp" id="e_n" value="'+esc(i.name)+'">'+
+    '<label>Вес / объём (подпись)</label><input class="inp" id="e_s" value="'+esc(i.sub)+'" placeholder="например 200 г">'+
+    '<label>Значок (если нет фото)</label><input class="inp" id="e_e" value="'+esc(i.emoji)+'">'+
+    '<label>Тип</label><select class="inp" id="e_g"><option value="dish"'+(i.group==='dish'?' selected':'')+'>Касалетка</option><option value="extra"'+(i.group==='extra'?' selected':'')+'>Доп</option></select>'+
+    '<label>Когда выдаётся (для касалеток)</label><select class="inp" id="e_m"><option value="b"'+(i.meal==='b'?' selected':'')+'>Завтрак</option><option value="l"'+(i.meal==='l'?' selected':'')+'>Обед / ужин</option><option value=""'+(!i.meal?' selected':'')+'>Любое время</option></select>'+
+    '<label>Детская позиция</label><select class="inp" id="e_k"><option value="0"'+(!i.kid?' selected':'')+'>Нет</option><option value="1"'+(i.kid?' selected':'')+'>Да</option></select>'+
+    '<button class="btn" data-act="editOk" data-id="'+(iid||'')+'">Сохранить</button>'+
+    (iid?'<button class="btn sec" data-act="rmPhoto" data-id="'+iid+'">Убрать фото</button><button class="btn danger" data-act="delItem" data-id="'+iid+'">Удалить позицию</button>':''))}
+
+/* ---------- фото ---------- */
+function handlePhoto(file){
+  if(!file||!photoTarget)return;
+  var rd=new FileReader();
+  rd.onload=function(){var im=new Image();
+    im.onload=function(){var max=320,r=Math.min(1,max/Math.max(im.width,im.height));
+      var c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      var it=IT[photoTarget];if(it){snapshot();it.img=c.toDataURL('image/jpeg',0.78);save();render();toast('Фото сохранено')}};
+    im.onerror=function(){toast('Не удалось открыть фото')};im.src=rd.result};
+  rd.readAsDataURL(file)}
+
+/* ---------- резервная копия ---------- */
 function doExport(){
   var blob=new Blob([JSON.stringify(S)],{type:'application/json'});
-  var d=new Date();var name='sklad-'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.json';
-  var file=null;try{file=new File([blob],name,{type:'application/json'})}catch(e){}
+  var d=new Date(),name='rejs-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json',file=null;
+  try{file=new File([blob],name,{type:'application/json'})}catch(e){}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(function(){})}
   else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}}
+
+/* ---------- события ---------- */
+function setInput(id,v){var el=document.getElementById(id);if(!el)return;el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');if(!el)return;
+  var a=el.dataset.act,id=el.dataset.id;
+  if(a==='tab'||a==='go'){tab=el.dataset.t;render();return}
+  if(a==='closeSheet'){closeSheet();return}
+  if(a==='inc'){var inp=document.getElementById(el.dataset.t);if(!inp)return;
+    setInput(el.dataset.t,Math.max(0,toInt(inp.value)+parseInt(el.dataset.d,10)));return}
+  if(a==='quick'){var q=document.getElementById('sh_q');setInput('sh_q',toInt(q.value)+parseInt(el.dataset.n,10));return}
+  if(a==='noexp'){$('#sh_e').value='';return}
+  if(a==='item'){sheetItem(id);return}
+  if(a==='rcvItem'){sheetRcv(id);return}
+  if(a==='rkind'){S.ui.rkind=el.dataset.k;save();render();return}
+  if(a==='rcvOk'){var qq=toInt($('#sh_q').value),ex=$('#sh_e').value;
+    if(!(qq>0)){$('#sh_err').textContent='Введите количество больше 0';return}
+    opReceive(id,qq,ex,S.ui.rkind);closeSheet();render();toast('✓ '+itemName(id)+' +'+qq);return}
+  if(a==='fixB'){sheetFix(id);return}
+  if(a==='fixOk'){var nq=toInt($('#sh_q').value);opFix(id,nq);closeSheet();render();toast('Исправлено');return}
+  if(a==='wasteB'){sheetWaste(id);return}
+  if(a==='wasteOk'){var wq=toInt($('#sh_q').value);
+    if(!opWaste(id,wq,$('#sh_r').value)){$('#sh_err').textContent='Неверное количество';return}
+    closeSheet();render();toast('Списано');return}
+  if(a==='wag'){var cur=toInt($('#wagn').value);var nv=Math.max(1,cur+parseInt(el.dataset.d,10));S.ui.wagon=nv;save();$('#wagn').value=nv;render();return}
+  if(a==='wagset'){S.ui.wagon=parseInt(el.dataset.w,10);save();render();return}
+  if(a==='feedWagon'){S.ui.wagon=parseInt(el.dataset.w,10);save();tab='feed';render();return}
+  if(a==='meal'){S.ui.meal=el.dataset.m;
+    S.items.forEach(function(i){if(i.group==='dish')delete F.q[i.id]});
+    if(S.ui.auto)autoExtras();save();render();return}
+  if(a==='auto'){S.ui.auto=!S.ui.auto;if(S.ui.auto)autoExtras();save();render();return}
+  if(a==='feedGo'){doFeed();return}
+  if(a==='delFeed'){if(confirm('Удалить запись о кормлении? Всё вернётся на склад.')){opDeleteFeed(id);render();toast('Удалено, вернулось на склад')}return}
+  if(a==='undo'){undo();return}
+  if(a==='exp'){doExport();return}
+  if(a==='imp'){$('#impf').click();return}
+  if(a==='copyRep'){var txt=reportText();
+    if(navigator.share){navigator.share({text:txt}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast('Скопировано')})}
+    else{prompt('Скопируйте отчёт:',txt)}return}
+  if(a==='newShift'){
+    if(!confirm('Начать НОВУЮ смену?\n\nБудут очищены остатки, вагоны и история. Позиции и фото останутся. Итоги закрытой смены попадут в архив.'))return;
+    if(!confirm('Точно очистить? Отменить можно будет кнопкой «Отменить последнее действие».'))return;
+    snapshot();S.archive.unshift({t:Date.now(),trip:S.trip,text:reportText()});if(S.archive.length>15)S.archive.length=15;
+    S.stock=[];S.feeds=[];S.log=[];S.trip='';S.lastExp={};F.q={};S.ui.wagon=1;save();render();toast('Новая смена начата');return}
+  if(a==='wipe'){
+    if(!confirm('Стереть ВСЁ, включая позиции, фото и архив?'))return;if(!confirm('Точно? Это очистит приложение полностью.'))return;
+    snapshot();S=defaults();fix();F.q={};save();render();toast('Всё стерто');return}
+  if(a==='photo'){photoTarget=id;$('#photo').value='';$('#photo').click();return}
+  if(a==='editItem'){sheetEdit(id);return}
+  if(a==='rmPhoto'){IT[id].img='';save();closeSheet();render();return}
+  if(a==='editOk'){
+    var nm=$('#e_n').value.trim();if(!nm){toast('Введите название');return}
+    var g=$('#e_g').value,rec={name:nm,sub:$('#e_s').value.trim(),emoji:$('#e_e').value.trim()||'🍽',group:g,meal:g==='dish'?$('#e_m').value:'',kid:$('#e_k').value==='1'};
+    snapshot();
+    if(id){var it=IT[id];for(var k in rec)it[k]=rec[k]}
+    else{rec.id=uid();rec.img='';S.items.push(rec)}
+    fix();save();closeSheet();render();return}
+  if(a==='delItem'){
+    var used=stockOf(id)>0||S.feeds.some(function(f){return f.items[id]})||S.log.some(function(o){return o.iid===id});
+    if(used){alert('Нельзя удалить: есть остатки или история. Сначала начните новую смену.');return}
+    if(!confirm('Удалить позицию?'))return;
+    S.items=S.items.filter(function(x){return x.id!==id});fix();save();closeSheet();render();return}
+});
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.id&&t.id.indexOf('fq_')===0){
+    var iid=t.id.slice(3);F.q[iid]=toInt(t.value);
+    if(S.ui.auto&&IT[iid]&&IT[iid].group==='dish')autoExtras();
+    updFeed()}
+  if(t.id==='wagn'){S.ui.wagon=toInt(t.value)||S.ui.wagon;updFeed()}
+});
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.id==='wagn'){var w=toInt(t.value);if(w){S.ui.wagon=w;save();render()}}
+  if(t.id==='trip'){S.trip=t.value.trim();save();$('#sub').textContent=S.trip}
+  if(t.id==='warn'){var n=parseInt(t.value,10);if(n>=0){S.warnDays=n;save();toast('Сохранено')}}
+  if(t.id==='photo'){handlePhoto(t.files[0])}
+  if(t.id==='impf'){var f=t.files[0];if(!f)return;var rd=new FileReader();
+    rd.onload=function(){try{var o=JSON.parse(rd.result);if(!o.items||!o.stock||!o.feeds)throw 0;
+      if(!confirm('Заменить текущие данные данными из файла?'))return;
+      snapshot();S=o;fix();F.q={};save();render();toast('Данные загружены')}catch(x){alert('Этот файл не подходит')}};
+    rd.readAsText(f)}
+});
+document.addEventListener('focusin',function(e){var t=e.target;if(t.tagName==='INPUT'&&t.type==='number'){setTimeout(function(){try{t.select()}catch(x){}},30)}});
 
 load();render();
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){})}
