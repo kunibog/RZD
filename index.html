@@ -108,6 +108,59 @@ details.w>summary::-webkit-details-marker{display:none}
 details.w .in{padding:0 12px 12px}
 .fl{padding:8px 0;border-top:1px solid #eef0f4;font-size:14px}
 .err{color:var(--red);font-size:14px;margin-top:6px}
+/* ===== v2.1: крупный интерфейс ===== */
+header{background:linear-gradient(135deg,#1c3d6e,#2d5ca3);padding:calc(14px + env(safe-area-inset-top)) 18px 16px;border-radius:0 0 24px 24px;box-shadow:0 4px 16px rgba(28,61,110,.28)}
+#title{font-size:26px;font-weight:800;letter-spacing:-.01em}
+#sub{font-size:14px;margin-top:2px}
+main{padding:16px 14px;padding-bottom:calc(210px + env(safe-area-inset-bottom))}
+h2{font-size:18px;color:var(--pri);text-transform:none;letter-spacing:0;margin:24px 2px 12px;display:flex;align-items:center;gap:9px}
+h2:before{content:'';width:5px;height:22px;border-radius:3px;background:var(--acc)}
+nav{border-top:0;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(20,30,50,.14)}
+nav button{padding:11px 0 10px;font-size:12px}
+nav button b{font-size:28px;margin-bottom:2px}
+.card,.row,.frow,.tot div,.wag,details.w{border-radius:18px}
+.row{padding:13px}
+.btn{padding:18px;font-size:19px;border-radius:16px;margin-top:12px}
+.sm{padding:11px 14px;font-size:15px;border-radius:12px}
+.seg{padding:4px;border-radius:16px;margin-bottom:12px}
+.seg button{padding:15px 4px;font-size:17px;border-radius:13px}
+.tot{gap:10px;margin-bottom:6px}
+.tot div{padding:14px 6px}
+.tot .big{font-size:32px}
+.alert{border-radius:16px;padding:13px 15px;font-size:16px}
+.chip{padding:10px 16px;font-size:16px;border-radius:22px}
+.wag{padding:12px;gap:12px;box-shadow:0 2px 6px rgba(20,30,50,.1)}
+.wag button{width:68px;height:68px;border-radius:18px;font-size:36px}
+.wag input{font-size:52px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 2px 6px rgba(20,30,50,.1);border:3px solid transparent;display:flex;flex-direction:column;min-width:0}
+.tile.zero{opacity:.55}
+.tile.has{border-color:#7ea3dd}
+.tile.over{border-color:var(--red);background:#fff6f5}
+.tile .ph{aspect-ratio:4/3;background:linear-gradient(135deg,#dfe8f7,#f4f7fc);display:flex;align-items:center;justify-content:center;font-size:62px;position:relative;overflow:hidden}
+.tile .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .cnt{position:absolute;right:8px;top:8px;background:rgba(23,32,46,.88);color:#fff;border-radius:16px;padding:3px 13px;font-size:24px;font-weight:800;line-height:1.3}
+.tile .cnt.s{font-size:14px;font-weight:600;padding:4px 10px}
+.tile .tb{padding:10px 11px 8px;flex:1;display:flex;flex-direction:column;gap:2px}
+.tile .tn{font-weight:700;font-size:16px;line-height:1.2}
+.tile .addb{margin:2px 10px 12px;background:var(--pri);color:#fff;text-align:center;padding:14px;border-radius:14px;font-weight:700;font-size:17px}
+.tile .step{display:flex;gap:4px;padding:0 8px 12px;width:100%}
+.tile .step button{width:46px;height:52px;font-size:30px;border-radius:14px;flex:none}
+.tile .step input{flex:1;min-width:0;width:auto;height:52px;font-size:28px;border-radius:14px}
+.frow .step button{width:50px;height:50px;font-size:28px}
+.frow .step input{width:62px;height:50px;font-size:23px}
+.frow{padding:12px}
+.frow.has{border-color:#7ea3dd}
+.bar{padding:10px 14px;border-radius:22px 22px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.12);bottom:calc(66px + env(safe-area-inset-bottom))}
+.bar .sum{font-size:15px;font-weight:600;color:var(--pri)}
+.bar .btn{padding:17px;font-size:19px;margin-top:8px}
+.toast{top:calc(80px + env(safe-area-inset-top));font-size:17px;padding:15px;border-radius:16px}
+#sheet{border-radius:26px 26px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
+#sheet h3{font-size:21px}
+.step input[style]{height:60px;font-size:30px}
+.quick button{padding:14px 0;font-size:17px;border-radius:12px}
+.inp{padding:15px;font-size:17px;border-radius:13px}
+label{font-size:14px}
 </style>
 </head>
 <body>
@@ -121,7 +174,7 @@ details.w .in{padding:0 12px 12px}
 <script>
 (function(){
 'use strict';
-var KEY='rzd_sklad_v2', PREV='rzd_sklad_v2_prev', VERSION='2.0';
+var KEY='rzd_sklad_v2', PREV='rzd_sklad_v2_prev', BAK='rzd_sklad_v2_bak', VERSION='2.1';
 var $=function(s){return document.querySelector(s)};
 var tab='stock', S, IT={}, toastT=null, F={q:{}}, photoTarget=null;
 
@@ -163,14 +216,21 @@ function defaults(){
       it('puree','Фруктовое пюре','90 г · детское','extra','',true,'🍎'),
       it('juice','Сок','0,2 л · детский','extra','',true,'🧃')
     ],
-    stock:[],feeds:[],log:[],archive:[],lastExp:{},
+    stock:[],feeds:[],log:[],archive:[],lastExp:{},lastExport:0,
     ui:{wagon:1,meal:'b',auto:true,rkind:'count'}}
 }
 function fix(){var d=defaults();for(var k in d){if(S[k]===undefined)S[k]=d[k]}
   for(var k2 in d.ui){if(S.ui[k2]===undefined)S.ui[k2]=d.ui[k2]}
   IT={};S.items.forEach(function(i){IT[i.id]=i})}
 function load(){try{var r=localStorage.getItem(KEY);S=r?JSON.parse(r):defaults()}catch(e){S=defaults()}fix()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('⚠️ Не удалось сохранить! Сделайте резервную копию.');return false}}
+function autoBackup(){
+  try{if(!(S.stock.length||S.feeds.length))return;
+    var now=Date.now(),arr=JSON.parse(localStorage.getItem(BAK)||'[]');
+    if(arr.length&&now-arr[0].t<5*60000)return;
+    var c=JSON.parse(JSON.stringify(S));c.items.forEach(function(i){i.img=''});c.archive=[];
+    arr.unshift({t:now,d:c});if(arr.length>12)arr.length=12;
+    localStorage.setItem(BAK,JSON.stringify(arr))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));autoBackup();return true}catch(e){toast('⚠️ Не удалось сохранить! Сделайте резервную копию.');return false}}
 function snapshot(){try{localStorage.setItem(PREV,JSON.stringify(S))}catch(e){}}
 function logOp(o){o.t=Date.now();S.log.unshift(o);if(S.log.length>5000)S.log.length=5000}
 
@@ -259,32 +319,41 @@ var SUBS={hist:'История',cat:'Позиции',rep:'Сдача смены'
 function renderNav(){var on=TABS.some(function(t){return t[0]===tab})?tab:'more';
   $('#nav').innerHTML=TABS.map(function(t){return '<button data-act="tab" data-t="'+t[0]+'" class="'+(on===t[0]?'on':'')+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('')}
 
+function ph(i,extra){return '<div class="ph">'+(i.img?'<img src="'+esc(i.img)+'" alt="">':'<span>'+esc(i.emoji||'🍽')+'</span>')+(extra||'')+'</div>'}
+function backupHint(){
+  if(!(S.stock.length||S.feeds.length))return '';
+  var hrs=S.lastExport?Math.floor((Date.now()-S.lastExport)/3600000):null;
+  if(hrs!==null&&hrs<12)return '';
+  return '<div class="alert" data-act="exp" style="cursor:pointer"><b>💾 '+(hrs===null?'Копия в файл ещё не сохранялась':'Копия сохранялась '+hrs+' ч назад')+'</b><div>Нажмите, чтобы сохранить копию на всякий случай.</div></div>'}
+
 function vStock(){
   var h='',exp=[],soon=[];
   S.stock.forEach(function(b){var n=daysLeft(b.exp);if(b.exp&&n!==null){if(n<0)exp.push(b);else if(n<=S.warnDays)soon.push(b)}});
   function line(b){return '<div>'+esc(itemName(b.iid))+' — '+b.qty+' шт · до '+fmtDate(b.exp)+'</div>'}
   if(exp.length)h+='<details class="alert red" open><summary>🚫 Просрочено: '+exp.reduce(function(s,b){return s+b.qty},0)+' шт</summary>'+exp.sort(cmpExp).map(line).join('')+'</details>';
   if(soon.length)h+='<details class="alert"><summary>⏳ Скоро срок (≤ '+S.warnDays+' дн.): '+soon.reduce(function(s,b){return s+b.qty},0)+' шт — нажмите</summary>'+soon.sort(cmpExp).map(line).join('')+'</details>';
+  h+=backupHint();
   var dsh=0,ext=0;S.items.forEach(function(i){if(i.group==='dish')dsh+=stockOf(i.id);else ext+=stockOf(i.id)});
   h+='<div class="tot"><div><span class="big">'+dsh+'</span><span class="mut">касалеток</span></div><div><span class="big">'+ext+'</span><span class="mut">допов</span></div></div>';
   [['dish','Касалетки'],['extra','Допы']].forEach(function(g){
-    h+='<h2>'+g[1]+'</h2>';
+    h+='<h2>'+g[1]+'</h2><div class="grid">';
     S.items.filter(function(i){return i.group===g[0]}).forEach(function(i){
       var q=stockOf(i.id),bs=batchesOf(i.id),near=bs.filter(function(b){return b.exp})[0];
-      h+='<div class="row'+(q?'':' zero')+'" data-act="item" data-id="'+i.id+'">'+pic(i)+
-        '<div class="fm"><div class="fn">'+esc(i.name)+'</div><div class="mut">'+esc(i.sub)+'</div>'+
-        (q?(near?expBadge(near.exp):(bs.length?'<span class="bd b-no">без срока</span>':'')):'')+'</div>'+
-        '<div class="qty">'+q+'<small>шт</small></div></div>'})});
+      h+='<div class="tile'+(q?'':' zero')+'" data-act="item" data-id="'+i.id+'">'+ph(i,'<div class="cnt">'+q+'</div>')+
+        '<div class="tb"><div class="tn">'+esc(i.name)+'</div><div class="mut">'+esc(i.sub)+'</div>'+
+        (q?(near?expBadge(near.exp):'<span class="bd b-no">без срока</span>'):'<span class="bd b-no">нет</span>')+'</div></div>'});
+    h+='</div>'});
   return h}
 
 function vRcv(){
   var k=S.ui.rkind;
   var h='<div class="seg"><button data-act="rkind" data-k="count" class="'+(k==='count'?'on':'')+'">Остаток перед рейсом</button><button data-act="rkind" data-k="in" class="'+(k==='in'?'on':'')+'">Поставка</button></div>';
-  h+='<div class="mut" style="margin:0 4px 6px">'+(k==='count'?'Пересчитайте всё, что есть, и впишите по позициям.':'Впишите, что привезли. Прибавится к остаткам.')+' Нажмите на позицию.</div>';
+  h+='<div class="mut" style="margin:0 4px 4px;font-size:14px">'+(k==='count'?'Пересчитайте всё, что есть, и впишите по позициям.':'Впишите, что привезли. Прибавится к остаткам.')+' Нажмите на карточку.</div>';
   [['dish','Касалетки'],['extra','Допы']].forEach(function(g){
-    h+='<h2>'+g[1]+'</h2>';
+    h+='<h2>'+g[1]+'</h2><div class="grid">';
     S.items.filter(function(i){return i.group===g[0]}).forEach(function(i){
-      h+='<div class="row" data-act="rcvItem" data-id="'+i.id+'">'+pic(i)+'<div class="fm"><div class="fn">'+esc(i.name)+'</div><div class="mut">'+esc(i.sub)+' · на складе '+stockOf(i.id)+'</div></div><button class="sm p">+ Внести</button></div>'})});
+      h+='<div class="tile" data-act="rcvItem" data-id="'+i.id+'">'+ph(i,'<div class="cnt s">склад '+stockOf(i.id)+'</div>')+'<div class="tb"><div class="tn">'+esc(i.name)+'</div><div class="mut">'+esc(i.sub)+'</div></div><div class="addb">+ Внести</div></div>'});
+    h+='</div>'});
   var last=S.log.filter(function(o){return o.type==='count'||o.type==='in'}).slice(0,6);
   if(last.length){h+='<h2>Последние записи</h2><div class="card">'+last.map(function(o){
     return '<div class="brow"><div class="l"><b>'+esc(itemName(o.iid))+'</b> +'+o.qty+'<div class="mut">'+(o.type==='count'?'остаток':'поставка')+' · '+(o.exp?'до '+fmtDate(o.exp):'без срока')+'</div></div><span class="mut">'+fmtTime(o.t)+'</span></div>'}).join('')+'</div>'}
@@ -296,20 +365,22 @@ function wagonChips(){
   if(!ws.length)return '';
   return '<div class="chips">'+ws.map(function(w){var done=set[w][S.ui.meal];
     return '<button class="chip'+(+w===S.ui.wagon?' on':(done?' done':''))+'" data-act="wagset" data-w="'+w+'">'+w+(done?' ✓':'')+'</button>'}).join('')+'</div>'}
+function stepHtml(id,q){return '<div class="step"><button data-act="inc" data-t="fq_'+id+'" data-d="-1">−</button><input id="fq_'+id+'" type="number" inputmode="numeric" min="0" value="'+q+'"><button data-act="inc" data-t="fq_'+id+'" data-d="1">+</button></div>'}
 function feedRow(i){
   var q=F.q[i.id]||0;
-  return '<div class="frow" id="fr_'+i.id+'">'+pic(i)+'<div class="fm"><div class="fn">'+esc(i.name)+'</div><div class="mut">'+esc(i.sub)+' · на складе <b class="av">'+stockOf(i.id)+'</b></div><div class="short"></div></div>'+
-    '<div class="step"><button data-act="inc" data-t="fq_'+i.id+'" data-d="-1">−</button><input id="fq_'+i.id+'" type="number" inputmode="numeric" min="0" value="'+q+'"><button data-act="inc" data-t="fq_'+i.id+'" data-d="1">+</button></div></div>'}
+  if(i.group==='dish')
+    return '<div class="tile ft" id="fr_'+i.id+'">'+ph(i,'<div class="cnt s">склад <span class="av">'+stockOf(i.id)+'</span></div>')+'<div class="tb"><div class="tn">'+esc(i.name)+'</div><div class="mut">'+esc(i.sub)+'</div><div class="short"></div></div>'+stepHtml(i.id,q)+'</div>';
+  return '<div class="frow" id="fr_'+i.id+'">'+pic(i)+'<div class="fm"><div class="fn">'+esc(i.name)+'</div><div class="mut">'+esc(i.sub)+' · на складе <b class="av">'+stockOf(i.id)+'</b></div><div class="short"></div></div>'+stepHtml(i.id,q)+'</div>'}
 function vFeed(){
   var m=S.ui.meal;
   var h='<div class="wag"><button data-act="wag" data-d="-1">−</button><div class="mid"><span class="mut">ВАГОН №</span><input id="wagn" type="number" inputmode="numeric" value="'+S.ui.wagon+'"></div><button data-act="wag" data-d="1">+</button></div>'+wagonChips();
-  h+='<div class="seg"><button data-act="meal" data-m="b" class="'+(m==='b'?'on':'')+'">Завтрак</button><button data-act="meal" data-m="l" class="'+(m==='l'?'on':'')+'">Обед / ужин</button></div>';
+  h+='<div class="seg"><button data-act="meal" data-m="b" class="'+(m==='b'?'on':'')+'">🌅 Завтрак</button><button data-act="meal" data-m="l" class="'+(m==='l'?'on':'')+'">🌙 Обед / ужин</button></div>';
   h+='<h2>Касалетки — '+MEALN[m]+'</h2>';
-  var d=dishes(m,false);h+=d.length?d.map(feedRow).join(''):'<div class="empty">Нет позиций</div>';
+  var d=dishes(m,false);h+=d.length?'<div class="grid">'+d.map(feedRow).join('')+'</div>':'<div class="empty">Нет позиций</div>';
   var k=dishes(m,true);
-  if(k.length){h+='<h2>Детское (по предзаказу)</h2>'+k.map(feedRow).join('')}
+  if(k.length){h+='<h2>Детское (по предзаказу)</h2><div class="grid">'+k.map(feedRow).join('')+'</div>'}
   h+='<h2>Допы</h2><div class="chips"><button class="chip'+(S.ui.auto?' on':'')+'" data-act="auto">Авто-допы: '+(S.ui.auto?'вкл':'выкл')+'</button></div>';
-  if(S.ui.auto)h+='<div class="mut" style="margin:0 4px 8px">Вода и пастила считаются по порциям, пюре и сок по детским. Можно поправить вручную. Постную пастилу впишите сами.</div>';
+  if(S.ui.auto)h+='<div class="mut" style="margin:0 4px 10px;font-size:14px">Вода и пастила считаются по порциям, пюре и сок по детским. Можно поправить вручную. Постную пастилу впишите сами.</div>';
   h+=extras().map(feedRow).join('');
   h+='<div class="bar"><div class="in"><div class="sum" id="fsum"></div><button class="btn acc" id="fgo" data-act="feedGo">Записать кормление</button></div></div>';
   return h}
@@ -374,6 +445,7 @@ function vMore(){
   '<h2>Смена</h2>'+
   '<button class="btn danger" data-act="newShift">🧹 Новая смена (очистить остатки и вагоны)</button>'+
   '<button class="btn sec" data-act="go" data-t="arch">Архив прошлых смен</button>'+
+  '<button class="btn sec" data-act="bak">🛟 Автокопии внутри телефона</button>'+
   '<h2>Резервная копия</h2><div class="mut" style="margin:0 4px 4px">Сохраняйте копию в файл, например в конце смены. Данные хранятся только на этом телефоне.</div>'+
   '<button class="btn" data-act="exp">Сохранить копию в файл</button>'+
   '<button class="btn sec" data-act="imp">Загрузить копию из файла</button>'+
@@ -466,6 +538,15 @@ function sheetEdit(iid){
     '<button class="btn" data-act="editOk" data-id="'+(iid||'')+'">Сохранить</button>'+
     (iid?'<button class="btn sec" data-act="rmPhoto" data-id="'+iid+'">Убрать фото</button><button class="btn danger" data-act="delItem" data-id="'+iid+'">Удалить позицию</button>':''))}
 
+function sheetBak(){
+  var arr=[];try{arr=JSON.parse(localStorage.getItem(BAK)||'[]')}catch(e){}
+  var h=head(null,'Автокопии')+'<div class="mut" style="margin-bottom:8px">Телефон сам сохраняет копию данных во время работы. Если что-то пошло не так, можно вернуть состояние на выбранное время.</div>';
+  if(!arr.length)h+='<div class="empty">Пока нет копий. Они появятся, когда в приложении будут данные.</div>';
+  arr.forEach(function(x,n){
+    var st=0;(x.d.stock||[]).forEach(function(b){st+=b.qty});
+    h+='<div class="brow"><div class="l"><b>'+fmtTime(x.t)+'</b><div class="mut">на складе: '+st+' · записей кормления: '+(x.d.feeds||[]).length+'</div></div><button class="sm p" data-act="bakRestore" data-i="'+n+'">Вернуть</button></div>'});
+  openSheet(h)}
+
 /* ---------- фото ---------- */
 function handlePhoto(file){
   if(!file||!photoTarget)return;
@@ -479,7 +560,7 @@ function handlePhoto(file){
   rd.readAsDataURL(file)}
 
 /* ---------- резервная копия ---------- */
-function doExport(){
+function doExport(){S.lastExport=Date.now();save();if(tab==='stock')setTimeout(render,50);
   var blob=new Blob([JSON.stringify(S)],{type:'application/json'});
   var d=new Date(),name='rejs-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json',file=null;
   try{file=new File([blob],name,{type:'application/json'})}catch(e){}
@@ -533,6 +614,14 @@ document.addEventListener('click',function(e){
   if(a==='wipe'){
     if(!confirm('Стереть ВСЁ, включая позиции, фото и архив?'))return;if(!confirm('Точно? Это очистит приложение полностью.'))return;
     snapshot();S=defaults();fix();F.q={};save();render();toast('Всё стерто');return}
+  if(a==='bak'){sheetBak();return}
+  if(a==='bakRestore'){
+    var arr2=[];try{arr2=JSON.parse(localStorage.getItem(BAK)||'[]')}catch(x){}
+    var pick=arr2[parseInt(el.dataset.i,10)];if(!pick)return;
+    if(!confirm('Вернуть данные на '+fmtTime(pick.t)+'? Текущее состояние можно будет отменить кнопкой «Отменить последнее действие».'))return;
+    snapshot();var o2=pick.d;
+    o2.items.forEach(function(it){var cur=IT[it.id];if(cur&&cur.img)it.img=cur.img});
+    o2.archive=S.archive;S=o2;fix();F.q={};save();closeSheet();render();toast('Данные возвращены');return}
   if(a==='photo'){photoTarget=id;$('#photo').value='';$('#photo').click();return}
   if(a==='editItem'){sheetEdit(id);return}
   if(a==='rmPhoto'){IT[id].img='';save();closeSheet();render();return}
