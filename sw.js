@@ -1,4 +1,4 @@
-var CACHE = 'rejs-v6';
+var CACHE = 'rejs-v7';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
   './sirniki.jpg', './blinchiki.jpg', './kasha.jpg', './pudding.jpg',
   './borsch.jpg', './plov.jpg', './zrazy.jpg', './pelmeni.jpg',
