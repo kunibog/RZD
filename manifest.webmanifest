@@ -1,12 +1,12 @@
 {
-  "name": "Рейс — учёт касалеток",
-  "short_name": "Рейс",
+  "name": "Касалетки — учёт питания РЖД",
+  "short_name": "Касалетки",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#eef1f6",
-  "theme_color": "#1c3d6e",
+  "background_color": "#05080b",
+  "theme_color": "#05080b",
   "lang": "ru",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
